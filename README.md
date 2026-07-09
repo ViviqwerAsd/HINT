@@ -1,30 +1,35 @@
 # Don't Tell the Answer, Truly Guide the Reasoning During RL Rollouts
 
-Official code for the ACL 2026 submission **HINT**, an adaptive reinforcement learning framework that replaces answer-revealing supervision with heuristic **Meta-Hints**. Instead of telling the model the partial solution directly, HINT nudges exploration while preserving higher training affinity and more stable policy updates.
+[![ACL 2026 Findings](https://img.shields.io/badge/ACL%202026-Findings-blue.svg)](https://aclanthology.org/2026.findings-acl.169/)
+[![Paper](https://img.shields.io/badge/Paper-PDF-red.svg)](https://aclanthology.org/2026.findings-acl.169.pdf)
+[![License](https://img.shields.io/badge/License-Code-green.svg)](https://github.com/ViviqwerAsd/HINT)
 
-Code: [https://github.com/ViviqwerAsd/HINT](https://github.com/ViviqwerAsd/HINT)
+**HINT** is an adaptive reinforcement learning framework for improving long chain-of-thought reasoning in LLMs. Instead of revealing partial answers during RL rollouts, HINT provides abstract **Meta-Hints** that guide the model to construct solutions on its own, while **Affinity-Aware Policy Optimization (AAPO)** keeps updates compatible with the model's intrinsic policy.
 
-## Overview
+> 📄 **Paper**: [ACL Anthology](https://aclanthology.org/2026.findings-acl.169/) · [PDF](https://aclanthology.org/2026.findings-acl.169.pdf)
 
-HINT is built around two ideas:
+---
 
-- **Meta-Hints instead of Answer-Hints**: provide high-level guidance without exposing intermediate solution content.
-- **Affinity-Aware Policy Optimization (AAPO)**: down-weight hint-guided updates that are less compatible with the model's current policy.
+## Motivation
 
-This repository contains:
+Standard RL methods such as GRPO often collapse when task difficulty exceeds the model's capacity, yielding sparse rewards and inefficient training. Off-policy guidance can help, but answer-revealing hints frequently introduce distributional mismatch and unstable updates.
 
-- the HINT training pipeline (`rl_hint.py`, `lsrl_hint.py`)
-- the reference log-probability server used for PPO-style updates (`ref_server.py`)
-- multi-benchmark evaluation (`eval.py`)
-- a lightweight run script (`run_hint.sh`)
+We identify this failure mode as **low training affinity**—a mismatch between external guidance and the model's current policy—and introduce **Affinity**, a quantitative metric for measuring that compatibility. HINT is designed to improve reasoning while explicitly preserving high Affinity.
 
-## Framework
+## Method
+
+HINT consists of two complementary components:
+
+| Component | Role |
+| --- | --- |
+| **Meta-Hints** | Abstract cognitive scaffolding that nudges exploration without exposing intermediate solution content |
+| **AAPO** | Dynamically reweights hint-guided updates using the Affinity signal for more stable policy learning |
 
 ![HINT framework](assets/framework.png)
 
 ## Main Results
 
-HINT consistently improves over GRPO and strong answer-guided baselines across three model backbones.
+HINT consistently outperforms GRPO and strong answer-guided baselines across three backbones, with gains on both in-distribution and out-of-distribution benchmarks.
 
 | Backbone | In-distribution Avg. | OOD Avg. |
 | --- | ---: | ---: |
@@ -35,24 +40,33 @@ HINT consistently improves over GRPO and strong answer-guided baselines across t
 | LLaMA3.1-8B + GRPO | 10.6 | 43.1 |
 | LLaMA3.1-8B + HINT | **12.8** | **48.2** |
 
-HINT also shows stronger gains on harder reasoning problems:
+Gains are especially pronounced on harder reasoning problems:
 
 ![Difficulty breakdown](assets/difficulty_breakdown.png)
 
-## Installation
+## Repository Structure
 
-Create the environment with Conda:
+| File | Description |
+| --- | --- |
+| `rl_hint.py` | Main entrypoint for training, reference server, and GSM8K sanity checks |
+| `lsrl_hint.py` | HINT rollout logic, Affinity logging, and AAPO weighting |
+| `ref_server.py` | Reference log-probability server for PPO-style updates |
+| `eval.py` | Multi-benchmark evaluation with Ray + vLLM |
+| `run_hint.sh` | Convenience script for launching a training run |
+| `environment.yml` | Conda environment used in the paper experiments |
+
+## Installation
 
 ```bash
 conda env create -f environment.yml
 conda activate hint
 ```
 
-The environment file is based on the setup used for the paper and includes `torch`, `transformers`, `vllm`, `ray`, and `math-verify`.
+The environment includes `torch`, `transformers`, `vllm`, `ray`, and `math-verify`.
 
 ## Data Format
 
-Training expects a JSONL file where each line contains:
+Training expects a JSONL file with one example per line:
 
 ```json
 {
@@ -62,9 +76,9 @@ Training expects a JSONL file where each line contains:
 }
 ```
 
-By default, the training script looks for `./data/dapo-selected-10k.jsonl`. Datasets are not included in this public repository.
+By default, training looks for `./data/dapo-selected-10k.jsonl`. Datasets are not bundled in this repository.
 
-Evaluation datasets are resolved relative to `./data` by default. You can override the root with:
+Evaluation data is resolved under `./data` by default. Override with:
 
 ```bash
 export HINT_DATA_ROOT=/path/to/eval_datasets
@@ -72,7 +86,7 @@ export HINT_DATA_ROOT=/path/to/eval_datasets
 
 ## Training
 
-Start the reference server in one terminal:
+**1. Start the reference server**
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python ref_server.py \
@@ -80,7 +94,7 @@ CUDA_VISIBLE_DEVICES=0 python ref_server.py \
   --port 59888
 ```
 
-Launch HINT training in another terminal:
+**2. Launch HINT training**
 
 ```bash
 CUDA_VISIBLE_DEVICES=1 python rl_hint.py train \
@@ -102,11 +116,11 @@ Or use the helper script:
 bash run_hint.sh
 ```
 
-If you want SwanLab logging, set `SWANLAB_API_KEY` in the environment before training and pass `--swanlab-project`.
+For SwanLab logging, set `SWANLAB_API_KEY` and pass `--swanlab-project`.
 
 ## Evaluation
 
-Run multi-task evaluation with Ray + vLLM:
+Multi-task evaluation with Ray + vLLM:
 
 ```bash
 python eval.py \
@@ -117,7 +131,7 @@ python eval.py \
   --use_chat_template
 ```
 
-You can optionally provide a JSON config to override per-task sampling settings:
+Optional per-task sampling config:
 
 ```bash
 python eval.py \
@@ -126,7 +140,7 @@ python eval.py \
   --task_config_path ./task_config.json
 ```
 
-For a quick GSM8K sanity check on a checkpoint:
+Quick GSM8K sanity check:
 
 ```bash
 python rl_hint.py gsm8k-test \
@@ -134,19 +148,25 @@ python rl_hint.py gsm8k-test \
   --limit 200
 ```
 
-## Notes
-
-- `lsrl_hint.py` contains the HINT rollout logic, Affinity metric logging, and AAPO weighting.
-- `rl_hint.py` is the recommended entrypoint for training, running the reference server, and quick GSM8K checks.
-- `eval.py` expects benchmark files to follow the `question/problem` and `answer/target` schema used in the paper experiments.
-
 ## Citation
 
+If you find this work useful, please cite:
+
 ```bibtex
-@inproceedings{wang-etal-2026-guide-rollouts,
-  title = {Don't Tell the Answer, Truly Guide the Reasoning During RL Rollouts},
-  author = {Wang, Xinyi and Han, Jinyi and Jiang, Zishang and Li, Tingyun and Liang, Jiaqing and Jiang, Sihang and Dai, Zhaoqian and Ma, Shuguang and Yu, Fei and Xiao, Yanghua},
-  booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
-  year = {2026}
+@inproceedings{wang-etal-2026-dont,
+  title = {Don't Tell the Answer, Truly Guide the Reasoning During {RL} Rollouts},
+  author = {Wang, Xinyi and Han, Jinyi and Jiang, Zishang and li, Tingyun and Liang, Jiaqing and Jiang, Sihang and Dai, Zhaoqian and Shuguang, Ma and Yu, Fei and Xiao, Yanghua},
+  booktitle = {Findings of the Association for Computational Linguistics: {ACL} 2026},
+  month = jul,
+  year = {2026},
+  address = {San Diego, California, United States},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2026.findings-acl.169/},
+  doi = {10.18653/v1/2026.findings-acl.169},
+  pages = {3437--3455}
 }
 ```
+
+## Acknowledgments
+
+This work was accepted to **Findings of ACL 2026**. We thank the reviewers and area chairs for their valuable feedback.
