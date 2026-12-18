@@ -2,7 +2,7 @@
 
 <p align="center">
   Xinyi Wang<sup>1</sup>, Jinyi Han<sup>2</sup>, Zishang Jiang<sup>1</sup>, Tingyun Li<sup>1</sup>, Jiaqing Liang<sup>1,*</sup><br>
-  Sihang Jiang<sup>1</sup>, Zhaoqian Dai<sup>3</sup>, Ma Shuguang<sup>3</sup>, Fei Yu<sup>3</sup>, Yanghua Xiao<sup>1</sup><br>
+  Sihang Jiang<sup>1</sup>, Zhaoqian Dai<sup>3</sup>, Shuguang Ma<sup>3</sup>, Fei Yu<sup>3</sup>, Yanghua Xiao<sup>1</sup><br>
   <sup>1</sup>Fudan University &nbsp; · &nbsp; <sup>2</sup>East China Normal University &nbsp; · &nbsp; <sup>3</sup>Ant Group<br>
   <sup>*</sup>Corresponding author
 </p>
@@ -87,7 +87,9 @@ CUDA_VISIBLE_DEVICES=0 MODEL_PATH=Qwen/Qwen2.5-1.5B-Instruct bash training/smoke
 ```bibtex
 @inproceedings{wang-etal-2026-dont,
   title = {Don't Tell the Answer, Truly Guide the Reasoning During {RL} Rollouts},
-  author = {Wang, Xinyi and Han, Jinyi and Jiang, Zishang and Li, Tingyun and Liang, Jiaqing and Jiang, Sihang and Dai, Zhaoqian and Shuguang, Ma and Yu, Fei and Xiao, Yanghua},
+  author = {Xinyi Wang and Jinyi Han and Zishang Jiang and Tingyun Li and
+            Jiaqing Liang and Sihang Jiang and Zhaoqian Dai and
+            Shuguang Ma and Fei Yu and Yanghua Xiao},
   booktitle = {Findings of the Association for Computational Linguistics: {ACL} 2026},
   month = jul,
   year = {2026},
