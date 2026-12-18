@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use HINT, please cite the paper below."
+title: "HINT: Don't Tell the Answer, Truly Guide the Reasoning During RL Rollouts"
+type: software
+repository-code: "https://github.com/ViviqwerAsd/HINT"
+authors:
+  - family-names: Wang
+    given-names: Xinyi
+  - family-names: Han
+    given-names: Jinyi
+  - family-names: Jiang
+    given-names: Zishang
+  - family-names: Li
+    given-names: Tingyun
+  - family-names: Liang
+    given-names: Jiaqing
+  - family-names: Jiang
+    given-names: Sihang
+  - family-names: Dai
+    given-names: Zhaoqian
+  - family-names: Shuguang
+    given-names: Ma
+  - family-names: Yu
+    given-names: Fei
+  - family-names: Xiao
+    given-names: Yanghua
+preferred-citation:
+  type: conference-paper
+  title: "Don't Tell the Answer, Truly Guide the Reasoning During RL Rollouts"
+  authors:
+    - family-names: Wang
+      given-names: Xinyi
+    - family-names: Han
+      given-names: Jinyi
+    - family-names: Jiang
+      given-names: Zishang
+    - family-names: Li
+      given-names: Tingyun
+    - family-names: Liang
+      given-names: Jiaqing
+    - family-names: Jiang
+      given-names: Sihang
+    - family-names: Dai
+      given-names: Zhaoqian
+    - family-names: Shuguang
+      given-names: Ma
+    - family-names: Yu
+      given-names: Fei
+    - family-names: Xiao
+      given-names: Yanghua
+  collection-title: "Findings of the Association for Computational Linguistics: ACL 2026"
+  year: 2026
+  start: 3437
+  end: 3455
+  doi: "10.18653/v1/2026.findings-acl.169"
+  url: "https://aclanthology.org/2026.findings-acl.169/"
