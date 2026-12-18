@@ -17,6 +17,11 @@ data/
 dataset/
 
 *.jsonl
+!examples/train.jsonl
+*.parquet
+.venv/
+.env
+multirun/
 *.pt
 *.bin
 *.safetensors
