@@ -14,7 +14,7 @@ except ImportError:
 
 
 class RewardServer:
-    def __init__(self, model_path, host="0.0.0.0", port=59878):
+    def __init__(self, model_path, host="127.0.0.1", port=59878):
         self.app = bottle.Bottle()
         self.host = host
         self.port = port

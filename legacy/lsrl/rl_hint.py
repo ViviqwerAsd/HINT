@@ -213,7 +213,7 @@ def build_parser():
         "serve-ref", help="Start the reference log-probability server."
     )
     ref_parser.add_argument("--model-path", type=str, required=True)
-    ref_parser.add_argument("--host", type=str, default="0.0.0.0")
+    ref_parser.add_argument("--host", type=str, default="127.0.0.1")
     ref_parser.add_argument("--port", type=int, default=59888)
     ref_parser.add_argument("--force-cpu-offload", action="store_true")
     ref_parser.add_argument("--nlayers-keep-in-gpu", type=int, default=12)

@@ -577,7 +577,6 @@ class LSRL:
             f"[GEN {gen_rank }] CUDA_VISIBLE_DEVICES: {os .environ .get ('CUDA_VISIBLE_DEVICES')}"
         )
         print(f"[GEN {gen_rank }] PID: {os .getpid ()}")
-        print(f"[GEN {gen_rank }]", os.environ)
 
         from vllm import LLM, SamplingParams
 
@@ -698,9 +697,9 @@ class LSRL:
                             reroll_indices.append(group_idx)
                             reroll_items.append(items[group_idx])
 
-                    new_samples = gen_hint_samples(reroll_items)
-                    new_rewards = gen_rewards(new_samples, reroll_items)
-                    if len(reroll_items) > 0:
+                    if reroll_items:
+                        new_samples = gen_hint_samples(reroll_items)
+                        new_rewards = gen_rewards(new_samples, reroll_items)
                         new_groups_answers = chunk_list(new_samples["answers"], rn)
                         new_groups_rewards = chunk_list(new_rewards, rn)
                         for j, gidx in enumerate(reroll_indices):

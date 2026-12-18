@@ -30,7 +30,7 @@ class RefServer:
     def __init__(
         self,
         model_path,
-        host="0.0.0.0",
+        host="127.0.0.1",
         port=59888,
         force_cpu_offload=False,
         nlayers_keep_in_gpu=12,
@@ -135,7 +135,7 @@ def build_parser():
         description="Reference log-probability server for HINT."
     )
     parser.add_argument("--model-path", type=str, required=True)
-    parser.add_argument("--host", type=str, default="0.0.0.0")
+    parser.add_argument("--host", type=str, default="127.0.0.1")
     parser.add_argument("--port", type=int, default=59888)
     parser.add_argument("--force-cpu-offload", action="store_true")
     parser.add_argument("--nlayers-keep-in-gpu", type=int, default=12)
