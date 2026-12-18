@@ -1,0 +1,8 @@
+{"question":"What is the sum of the integers from 1 to 100?","answer":"5050","abstract_hint":"Write the sum twice, once forwards and once backwards, and compare the columns."}
+{"question":"Compute the remainder when 2^51 is divided by 7.","answer":"1","abstract_hint":"Look for a repeating pattern in the first few powers modulo the divisor."}
+{"question":"If x + 1/x = 5, what is x^2 + 1/x^2?","answer":"23","abstract_hint":"Expand the square of the known expression and isolate the desired terms."}
+{"question":"What is the sum of all the integers from -23 through 23?","answer":0,"abstract_hint":"Match terms by their distance from the midpoint."}
+{"question":"How many distinct rearrangements are there of the letters in LEVEL?","answer":"30","abstract_hint":"First label all the letters, then account for the permutations of indistinguishable copies."}
+{"question":"Find the greatest common divisor of 462 and 1071.","answer":"21","abstract_hint":"Repeatedly replace the larger number by the remainder on division by the smaller one."}
+{"question":"Find the last two digits of 7^203.","answer":"43","abstract_hint":"Consider the cycle of powers modulo one hundred."}
+{"question":"What is the smallest positive integer divisible by every integer from 1 to 10?","answer":"2520","abstract_hint":"For each prime, find its highest power needed by any divisor."}
