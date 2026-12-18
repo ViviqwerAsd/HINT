@@ -4,50 +4,50 @@ title: "HINT: Don't Tell the Answer, Truly Guide the Reasoning During RL Rollout
 type: software
 repository-code: "https://github.com/ViviqwerAsd/HINT"
 authors:
-  - family-names: Wang
-    given-names: Xinyi
-  - family-names: Han
-    given-names: Jinyi
-  - family-names: Jiang
-    given-names: Zishang
-  - family-names: Li
-    given-names: Tingyun
-  - family-names: Liang
-    given-names: Jiaqing
-  - family-names: Jiang
-    given-names: Sihang
-  - family-names: Dai
-    given-names: Zhaoqian
-  - family-names: Shuguang
-    given-names: Ma
-  - family-names: Yu
-    given-names: Fei
-  - family-names: Xiao
-    given-names: Yanghua
+  - given-names: Xinyi
+    family-names: Wang
+  - given-names: Jinyi
+    family-names: Han
+  - given-names: Zishang
+    family-names: Jiang
+  - given-names: Tingyun
+    family-names: Li
+  - given-names: Jiaqing
+    family-names: Liang
+  - given-names: Sihang
+    family-names: Jiang
+  - given-names: Zhaoqian
+    family-names: Dai
+  - given-names: Shuguang
+    family-names: Ma
+  - given-names: Fei
+    family-names: Yu
+  - given-names: Yanghua
+    family-names: Xiao
 preferred-citation:
   type: conference-paper
   title: "Don't Tell the Answer, Truly Guide the Reasoning During RL Rollouts"
   authors:
-    - family-names: Wang
-      given-names: Xinyi
-    - family-names: Han
-      given-names: Jinyi
-    - family-names: Jiang
-      given-names: Zishang
-    - family-names: Li
-      given-names: Tingyun
-    - family-names: Liang
-      given-names: Jiaqing
-    - family-names: Jiang
-      given-names: Sihang
-    - family-names: Dai
-      given-names: Zhaoqian
-    - family-names: Shuguang
-      given-names: Ma
-    - family-names: Yu
-      given-names: Fei
-    - family-names: Xiao
-      given-names: Yanghua
+    - given-names: Xinyi
+      family-names: Wang
+    - given-names: Jinyi
+      family-names: Han
+    - given-names: Zishang
+      family-names: Jiang
+    - given-names: Tingyun
+      family-names: Li
+    - given-names: Jiaqing
+      family-names: Liang
+    - given-names: Sihang
+      family-names: Jiang
+    - given-names: Zhaoqian
+      family-names: Dai
+    - given-names: Shuguang
+      family-names: Ma
+    - given-names: Fei
+      family-names: Yu
+    - given-names: Yanghua
+      family-names: Xiao
   collection-title: "Findings of the Association for Computational Linguistics: ACL 2026"
   year: 2026
   start: 3437
